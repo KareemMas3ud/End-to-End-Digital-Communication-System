@@ -1,1 +1,21 @@
+# Source manuscript (published PDF is tracked)
 Report/Digital Communications (1) Project Report.docx
+
+# MATLAB temporary / autosave files
+*.asv
+*.m~
+*.autosave
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment & secrets
+.env
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
