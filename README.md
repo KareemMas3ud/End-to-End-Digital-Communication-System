@@ -78,25 +78,37 @@ flowchart LR
 
 ## Mathematical Formulation
 
-All formulas below match the exact code implemented in [`Code/Kareem238253.m`](Code/Kareem238253.m):
+All formulas below match the exact code implemented in [`Code/Kareem238253.m`](Code/Kareem238253.m).
 
-- **Nyquist Zero-ISI Bit Allocation & Spectral Efficiency:**
-  $$l = \left\lfloor \frac{2 \cdot BW}{f_s} \right\rfloor, \qquad R_b = l \cdot f_s \le 2 \cdot BW, \qquad \eta = \frac{R_b}{BW} \;\; (\text{bps/Hz}), \qquad \text{Utilization} = \frac{\eta}{2} \times 100\%$$
+**Nyquist Zero-ISI Bit Allocation & Spectral Efficiency:**
 
-- **Logarithmic A-Law Compander Pair** (with $K = 1 + \ln A$, default $A = 87.6$):
-  $$x_{\text{comp}} = \operatorname{sgn}(x)\,\frac{\ln(1 + A|x|)}{1 + \ln A}, \qquad \hat{x} = \operatorname{sgn}(x_{q,\text{rx}})\,\frac{\exp\!\left(|x_{q,\text{rx}}|\,K\right) - 1}{A}$$
+```math
+l = \left\lfloor \frac{2 \cdot BW}{f_s} \right\rfloor, \qquad R_b = l \cdot f_s \le 2 \cdot BW, \qquad \eta = \frac{R_b}{BW}\ \text{(bps/Hz)}, \qquad \text{Utilization} = \frac{\eta}{2} \times 100\%
+```
 
-- **Quantization Fidelity (SQNR), End-to-End NMSE & Quality Score:**
-  $$\text{SQNR}_{\text{dB}} = 10\log_{10}\!\left(\frac{\mathbb{E}[x_{\text{comp}}^2]}{\mathbb{E}[(x_{\text{comp}} - x_q)^2]}\right), \qquad \text{NMSE} = \frac{\sum_{i=1}^{N}(x_i - \hat{x}_i)^2}{\sum_{i=1}^{N} x_i^2}, \qquad \text{Quality} = \operatorname{clip}\!\left(\frac{\text{SQNR}_{\text{dB}}}{50}\times 100\%,\; 0,\; 100\right)$$
+**Logarithmic A-Law Compander Pair** (with $K = 1 + \ln A$, default $A = 87.6$):
 
-- **Theoretical Polar NRZ Bit Error Probability in AWGN:**
-  $$P_e = Q\!\left(\sqrt{\text{SNR}_{\text{lin}}}\right) = \frac{1}{2}\operatorname{erfc}\!\left(\sqrt{\frac{\text{SNR}_{\text{lin}}}{2}}\right), \qquad \text{SNR}_{\text{lin}} = 10^{\text{SNR}_{\text{dB}}/10}$$
+```math
+x_{\text{comp}} = \mathrm{sgn}(x)\frac{\ln(1 + A|x|)}{1 + \ln A}, \qquad \hat{x} = \mathrm{sgn}(x_{q,\text{rx}})\frac{\exp(|x_{q,\text{rx}}|K) - 1}{A}
+```
+
+**Quantization Fidelity (SQNR), End-to-End NMSE & Quality Score:**
+
+```math
+\text{SQNR}_{\text{dB}} = 10\log_{10}\left(\frac{\mathbb{E}[x_{\text{comp}}^2]}{\mathbb{E}[(x_{\text{comp}} - x_q)^2]}\right), \qquad \text{NMSE} = \frac{\sum_{i=1}^{N}(x_i - \hat{x}_i)^2}{\sum_{i=1}^{N} x_i^2}, \qquad \text{Quality} = \mathrm{clip}\left(\frac{\text{SQNR}_{\text{dB}}}{50} \times 100\%,\ 0,\ 100\right)
+```
+
+**Theoretical Polar NRZ Bit Error Probability in AWGN:**
+
+```math
+P_e = Q\left(\sqrt{\text{SNR}_{\text{lin}}}\right) = \frac{1}{2}\mathrm{erfc}\left(\sqrt{\frac{\text{SNR}_{\text{lin}}}{2}}\right), \qquad \text{SNR}_{\text{lin}} = 10^{\text{SNR}_{\text{dB}}/10}
+```
 
 ---
 
 ## Design Parameters & Verified Scenario Metrics
 
-All values below are verified directly against [`Code/Kareem238253.m`](Code/Kareem238253.m) on [`Code/recording.wav`](Code/recording.wav) ($f_s = 44{,}100\text{ Hz}$, $N = 900{,}000$ samples, duration $20.41\text{ s}$, normalized RMS $= 0.1210$, $A = 87.6$) and match **Table 1** of the project report:
+All values below are verified directly against [`Code/Kareem238253.m`](Code/Kareem238253.m) on [`Code/recording.wav`](Code/recording.wav) (`fs = 44,100 Hz`, `N = 900,000` samples, duration `20.41 s`, normalized `RMS = 0.1210`, `A = 87.6`) and match **Table 1** of the project report:
 
 | Parameter / Metric | Scenario A: High Quality | Default Interactive Case | Scenario B: Low Quality |
 | :--- | :---: | :---: | :---: |
@@ -128,7 +140,7 @@ All figures below were generated at `300 DPI` directly from [`Code/recording.wav
 
 ### 1. A-Law Companding & Speech Amplitude Density
 ![A-Law Companding Characteristic and Empirical Amplitude Density](docs/figures/alaw-companding-and-quantization.png)
-*Exact compressor transfer curves ($A \in \{10, 87.6, 255\}$) overlaid with the 3-bit uniform quantizer staircase (`L = 8`), alongside the measured amplitude density of `recording.wav` before (`CF = 8.27`) and after (`CF = 2.56`) A-law compression.*
+*Exact compressor transfer curves (`A = 10, 87.6, 255`) overlaid with the 3-bit uniform quantizer staircase (`L = 8`), alongside the measured amplitude density of `recording.wav` before (`CF = 8.27`) and after (`CF = 2.56`) A-law compression.*
 
 ### 2. Nyquist Bandwidth Adaptation & Companded SQNR Scaling
 ![Nyquist Bandwidth Adaptation, Spectral Efficiency Sawtooth, and SQNR Scaling](docs/figures/bandwidth-adaptation-tradeoff.png)
